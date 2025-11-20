@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethical Hacking - Secure Web Application Assessment</title>
+    <style>
+        :root {
+            --color-bg-primary: #1a1a2e;
+            --color-bg-secondary: #16213e;
+            --color-accent: #0f3460;
+            --color-success: #00d9ff;
+            --color-warning: #ffa500;
+            --color-danger: #e94560;
+            --color-text: #eaeaea;
+            --color-text-dim: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--color-bg-primary);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: var(--color-bg-secondary);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--color-success);
+        }
+
+        .image-row {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .image-row img {
+            width: 180px;
+            height: auto;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid var(--color-accent);
+        }
+
+        .image-row img:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            color: var(--color-success);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--color-text-dim);
+            font-size: 14px;
+        }
+
+        .timer-section {
+            background: var(--color-accent);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .timer-display {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--color-success);
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-display.warning {
+            color: var(--color-warning);
+        }
+
+        .timer-display.danger {
+            color: var(--color-danger);
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: var(--color-success);
+            color: var(--color-bg-primary);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--color-accent);
+            color: var(--color-text);
+        }
+
+        .btn-danger {
+            background: var(--color-danger);
+        }
+
+        .lecture-sections {
+            display: grid;
+            gap: 20px;
+        }
+
+        .section-card {
+            background: var(--color-bg-secondary);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid var(--color-text-dim);
+            transition: all 0.3s;
+        }
+
+        .section-card.active {
+            border-left-color: var(--color-success);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+        }
+
+        .section-card.completed {
+            border-left-color: var(--color-success);
+            opacity: 0.7;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: var(--color-success);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-time {
+            background: var(--color-accent);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--color-warning);
+        }
+
+        .section-content {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .section-content.visible {
+            display: block;
+        }
+
+        .talking-points {
+            background: var(--color-accent);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .talking-points h4 {
+            color: var(--color-warning);
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .talking-points ul {
+            margin-left: 20px;
+        }
+
+        .talking-points li {
+            margin-bottom: 8px;
+            color: var(--color-text);
+        }
+
+        .code-demo {
+            background: #0d1117;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border: 1px solid var(--color-success);
+            overflow-x: auto;
+        }
+
+        .code-demo pre {
+            color: var(--color-success);
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .code-comment {
+            color: var(--color-text-dim);
+        }
+
+        .code-keyword {
+            color: #ff79c6;
+        }
+
+        .code-string {
+            color: #f1fa8c;
+        }
+
+        .progress-bar {
+            background: var(--color-accent);
+            height: 8px;
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--color-success), var(--color-warning));
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .notes-section {
+            background: var(--color-bg-secondary);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 2px dashed var(--color-accent);
+        }
+
+        .notes-section h3 {
+            color: var(--color-warning);
+            margin-bottom: 15px;
+        }
+
+        .notes-section textarea {
+            width: 100%;
+            min-height: 100px;
+            background: var(--color-accent);
+            color: var(--color-text);
+            border: 1px solid var(--color-success);
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 14px;
+            resize: vertical;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-pending {
+            background: var(--color-text-dim);
+        }
+
+        .status-active {
+            background: var(--color-success);
+            animation: pulse 2s infinite;
+        }
+
+        .status-completed {
+            background: var(--color-success);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .comparison-table {
+            width: 100%;
+            margin: 15px 0;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid var(--color-accent);
+        }
+
+        .comparison-table th {
+            background: var(--color-accent);
+            color: var(--color-success);
+            font-weight: bold;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: rgba(15, 52, 96, 0.3);
+        }
+
+        .key-points {
+            background: linear-gradient(135deg, var(--color-accent), var(--color-bg-secondary));
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid var(--color-warning);
+        }
+
+        .key-points h4 {
+            color: var(--color-warning);
+            margin-bottom: 10px;
+        }
+
+        .section-action {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .timer-display {
+                font-size: 36px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Ethical Hacking - Secure Web Application Assessment</h1>
+            <div class="subtitle">Network and Security | Ms L. Kokerai | University Web Application Security
+                <div class="image-row">
+                    <img src="assets/logo.png" onclick="openImage('logo.png')">
+                    <img src="assets/1.jpg" onclick="openImage('1.jpg')">
+                    <img src="assets/2.jpg" onclick="openImage('2.jpg')">
+                    <img src="assets/3.jpg" onclick="openImage('3.jpg')">
+                    
+                </div>
+            </div>
+        </header>
+
+        <div class="timer-section">
+            <div class="timer-display" id="timerDisplay">15:00</div>
+            <div class="timer-controls">
+                <button class="btn" id="startBtn">▶ Start Lecture</button>
+                <button class="btn btn-secondary" id="pauseBtn" disabled>⏸ Pause</button>
+                <button class="btn btn-danger" id="resetBtn">↻ Reset</button>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="lecture-sections" id="lectureContent">
+            <!-- Section 1 -->
+            <div class="section-card" data-section="1">
+                <div class="section-header" onclick="toggleSection(1)">
+                    <div class="section-title">
+                        <span class="status-indicator status-pending" id="status-1"></span>
+                        <span>1. Three Critical Vulnerability Classes</span>
+                    </div>
+                    <span class="section-time">⏱ 3 minutes</span>
+                </div>
+                <div class="section-content" id="content-1">
+                    <div class="talking-points">
+                        <h4>📋 Key Points:</h4>
+                        <ul>
+                            <li><strong>Input Validation Issues:</strong> SQL Injection (database extraction), XSS
+                                (script execution in browsers), File Upload vulnerabilities, Command Injection, XXE
+                                attacks</li>
+                            <li><strong>Authentication &amp; Session Management:</strong> Weak password policies,
+                                missing MFA, session fixation, predictable session IDs, insufficient timeout, missing
+                                account lockout</li>
+                            <li><strong>Security Misconfigurations:</strong> Default credentials (admin/admin),
+                                unnecessary open ports, missing HTTPS, directory listing enabled, verbose errors
+                                exposing system paths, outdated software</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>💡 Why These Three First?</h4>
+                        <p><strong>Risk-Based Testing Approach:</strong> These consistently appear in OWASP Top 10 with
+                            highest risk-to-effort ratio. They're easily exploitable, widely present, and cause severe
+                            consequences: complete database compromise, unauthorized admin access, total data breach
+                            affecting POPIA compliance.</p>
+                        <p><strong>University Context:</strong> The student login system, course registration, and
+                            internal messaging platform all handle sensitive student data requiring POPIA protection.
+                        </p>
+                    </div>
+
+                    <div class="image-row">
+                        <img src="assets/4.jpg" onclick="openImage('4.jpg')">
+                        <img src="assets/5.jpg" onclick="openImage('5.jpg')">
+                        <img src="assets/8.jpg" onclick="openImage('8.jpg')">
+                    </div>
+
+
+                    <div class="section-action">
+                        <a class="btn" href="sql-injection-demo.html">SQL Injection Demo — Live Preview →</a>
+                        <button class="btn btn-secondary" onclick="markCompleted(1)">✓ Mark Complete</button>
+                        <button class="btn" onclick="nextSection(2)">Next Section →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="section-card" data-section="2">
+                <div class="section-header" onclick="toggleSection(2)">
+                    <div class="section-title">
+                        <span class="status-indicator status-pending" id="status-2"></span>
+                        <span>2. Safe Code Demonstration: Preventing SQL Injection</span>
+                    </div>
+                    <span class="section-time">⏱ 3 minutes</span>
+                </div>
+                <div class="section-content" id="content-2">
+
+                    <div class="talking-points">
+                        <h4>📋Flow:</h4>
+                        <ul>
+                            <li>The vulnerability: Unvalidated input concatenated into SQL queries</li>
+                            <li>The fix: Parameterized queries separate code from data</li>
+                            <li>Emphasis: Never trust user input, always use prepared statements</li>
+                        </ul>
+                    </div>
+                    <div class="image-row">
+                        <img src="assets/6.jpg" onclick="openImage('6.jpg')">
+                        <img src="assets/7.jpg" onclick="openImage('7.jpg')">
+                    </div>
+                     
+                    <div class="section-action">
+                        <button class="btn btn-secondary" onclick="markCompleted(2)">✓ Mark Complete</button>
+                        <button class="btn" onclick="nextSection(3)">Next Section →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="section-card" data-section="3">
+                <div class="section-header" onclick="toggleSection(3)">
+                    <div class="section-title">
+                        <span class="status-indicator status-pending" id="status-3"></span>
+                        <span>3. Ethical Tool Demonstration (Vulnerability Scanner)</span>
+                    </div>
+                    <span class="section-time">⏱ 3 minutes</span>
+                </div>
+                <div class="section-content" id="content-3">
+                    <div class="talking-points">
+                        <h4>📋 Demonstration Approach (OWASP ZAP / Nikto / OpenVAS):</h4>
+                        <ul>
+                            <li><strong>Approved Lab Environment Only:</strong> Use DVWA, WebGoat, or TryHackMe rooms on
+                                isolated VM - NEVER production systems</li>
+                            <li><strong>Written Authorization Required:</strong> Show authorization documentation -
+                                emphasize this is non-negotiable even for labs</li>
+                            <li><strong>Scope Definition:</strong> Configure exact target scope (IP ranges, domains) -
+                                demonstrate how to restrict scanning boundaries</li>
+                            <li><strong>Scanning Process:</strong> Show spider/crawler, passive scan (non-intrusive),
+                                active scan (with permission), vulnerability detection with NSE scripts</li>
+                            <li><strong>Results Analysis:</strong> Review vulnerability report showing CVSS scores,
+                                severity ratings (Critical/High/Medium/Low/Info), affected endpoints</li>
+                            <li><strong>Focus on Detection, NOT Exploitation:</strong> Explain WHAT was found, WHY it's
+                                vulnerable, HOW to fix it - never demonstrate actual exploitation or payload delivery
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="image-row">
+                        <img src="assets/9.jpg" onclick="openImage('9.jpg')">
+                        <img src="assets/10.jpg" onclick="openImage('10.jpg')">
+                    </div>
+
+                    <div class="section-action">
+                        <a class="btn" href="scanner.html">Vulnerability Scanner Demo — Live Preview →</a>
+                        <button class="btn btn-secondary" onclick="markCompleted(3)">✓ Mark Complete</button>
+                        <button class="btn" onclick="nextSection(4)">Next Section →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4 -->
+            <div class="section-card" data-section="4">
+                <div class="section-header" onclick="toggleSection(4)">
+                    <div class="section-title">
+                        <span class="status-indicator status-pending" id="status-4"></span>
+                        <span>4. Windows vs UNIX Evidence of Compromise</span>
+                    </div>
+                    <span class="section-time">⏱ 3 minutes</span>
+                </div>
+                <div class="section-content" id="content-4">
+
+
+                    <div class="key-points">
+                        <h4>💡 Investigation Approach:</h4>
+                        <p><strong>Timeline Analysis:</strong> Correlate timestamps across different log sources to
+                            reconstruct attack progression and build chronological sequence of attacker activity</p>
+                        <p><strong>Anomaly Detection:</strong> Look for unauthorized users, unusual login
+                            times/locations, privilege escalations, unexpected processes, rogue services, backdoored
+                            configurations</p>
+                        <p><strong>Pattern Recognition:</strong> Single events often innocuous - patterns reveal
+                            attacks. Establish baseline of normal activity before identifying anomalies</p>
+                        <p><strong>Context Integration:</strong> Combine log data with filesystem changes, network
+                            traffic, registry/config modifications, and process memory for comprehensive investigations
+                        </p>
+                        <p><strong>Tools:</strong> Windows: Sysinternals Suite, Event Viewer, Process Explorer, Autoruns
+                            | Linux: grep, awk, journalctl, last, ps aux, lsof, Sleuth Kit</p>
+                    </div>
+                    <div class="image-row">
+                        <img src="assets/11.jpg" onclick="openImage('11.jpg')">
+                        <img src="assets/12.jpg" onclick="openImage('12.jpg')">
+                        <img src="assets/13.jpg" onclick="openImage('13.jpg')">
+                        <img src="assets/14.jpg" onclick="openImage('14.jpg')">
+                        <img src="assets/15.jpg" onclick="openImage('15.jpg')">
+                        <img src="assets/16.jpg" onclick="openImage('16.jpg')">
+                    </div>
+
+                    <div class="section-action">
+                        <button class="btn btn-secondary" onclick="markCompleted(4)">✓ Mark Complete</button>
+                        <button class="btn" onclick="nextSection(5)">Next Section →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5 -->
+            <div class="section-card" data-section="5">
+                <div class="section-header" onclick="toggleSection(5)">
+                    <div class="section-title">
+                        <span class="status-indicator status-pending" id="status-5"></span>
+                        <span>5. Penetration Test Report &amp; Responsible Disclosure</span>
+                    </div>
+                    <span class="section-time">⏱ 3 minutes</span>
+                </div>
+                <div class="section-content" id="content-5">
+                    <div class="talking-points">
+                        <h4>📋 Essential Report Sections:</h4>
+                        <ul>
+                            <li><strong>1. Executive Summary (1-2 pages max):</strong> Non-technical overview using
+                                business language, overall security posture, business impact (data breach, operational
+                                disruption, regulatory non-compliance), key findings summary (3-5 most critical),
+                                remediation priority roadmap, investment justification</li>
+                            <li><strong>2. Scope Definition:</strong> In-scope assets (IP ranges, domains,
+                                applications), excluded systems, constraints/restrictions (no DoS, business hours only),
+                                testing perspective (external/internal/hybrid), account access levels, engagement
+                                timeframe</li>
+                            <li><strong>3. Methodology:</strong> Testing framework (OWASP, PTES, NIST SP 800-115),
+                                testing phases (reconnaissance, vulnerability ID, exploitation validation, analysis),
+                                tools utilized, manual vs automated balance, testing perspective rationale</li>
+                            <li><strong>4. Technical Findings:</strong> Detailed vulnerabilities with CVE references,
+                                CVSS scores, affected systems, proof-of-concept evidence, risk assessment combining
+                                likelihood and impact</li>
+                            <li><strong>5. Reproducible Steps:</strong> Exact verification steps for each vulnerability
+                                - enough detail for developers to confirm but without full exploit code</li>
+                            <li><strong>6. Evidence Documentation:</strong> Screenshots, command outputs, log excerpts,
+                                network captures demonstrating vulnerability existence</li>
+                            <li><strong>7. Remediation Recommendations:</strong> Technical fixes (patches, config
+                                changes, code modifications), compensating controls (temporary mitigations), process
+                                improvements, defense-in-depth layers, remediation priority based on risk, verification
+                                guidance</li>
+                            <li><strong>8. Legal/Ethical Considerations:</strong> Authorization documentation reference,
+                                POPIA/GDPR compliance notes, responsible disclosure timeline, data
+                                handling/confidentiality, testing limitations</li>
+                            <li><strong>9. Appendices:</strong> Raw tool output (sanitized), testing timeline
+                                chronological log, references to CVE databases and vendor advisories</li>
+                        </ul>
+                    </div>
+
+                    <div class="image-row">
+                        <img src="assets/17.jpg" onclick="openImage('17.jpg')">
+                        <img src="assets/18.jpg" onclick="openImage('18.jpg')">
+                        <img src="assets/19.jpg" onclick="openImage('19.jpg')">
+                        <img src="assets/20.jpg" onclick="openImage('20.jpg')">
+                        <img src="assets/21.jpg" onclick="openImage('21.jpg')">
+                    </div>
+
+                    <div class="code-demo">
+                        <pre><code><span class="code-comment"># Sample Report Risk Rating Matrix</span>
+
+Critical (9.0-10.0 CVSS):
+  • SQL Injection on login form → Full database access
+  • Remote Code Execution → Complete system compromise
+  
+High (7.0-8.9 CVSS):
+  • Authentication bypass → Unauthorized access
+  • Stored XSS on admin panel → Session hijacking
+
+Medium (4.0-6.9 CVSS):
+  • Missing security headers → Information disclosure
+  • Weak password policy → Brute-force risk
+
+Low (0.1-3.9 CVSS):
+  • Verbose error messages → Information leakage
+  • SSL certificate issues → MITM potential</code></pre>
+                    </div>
+
+                    <div class="section-action">
+                        <button class="btn btn-secondary" onclick="markCompleted(5)">✓ Mark Complete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="notes-section">
+            <h3>📝 Conclusion</h3>
+            <textarea id="lectureNotes" placeholder="Type your notes here..." aria-label="Lecture notes"></textarea>
+            <div class="image-row">
+                <img src="assets/21.jpg" onclick="openImage('21.jpg')">
+                <img src="assets/22.jpg" onclick="openImage('22.jpg')">
+                <img src="assets/23.jpg" onclick="openImage('23.jpg')">
+                <img src="assets/24.jpg" onclick="openImage('24.jpg')">
+            </div>
+        </div>
+    </div>
+    <div id="imageViewer" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
+            background:rgba(0,0,0,0.8); justify-content:center; 
+            align-items:center; z-index:10000;">
+        <img id="fullImage" style="max-width:90%; max-height:90%; border-radius:10px;">
+    </div>
+
+    <script>
+        function openImage(src) {
+            document.getElementById("fullImage").src = src;
+            document.getElementById("imageViewer").style.display = "flex";
+        }
+
+        document.getElementById("imageViewer").onclick = function () {
+            this.style.display = "none";
+        };
+    </script>
+
+    <script>
+        let timer = 900; // 15 minutes in seconds
+        let timerInterval = null;
+        let isRunning = false;
+        const totalTime = 900;
+
+        const timerDisplay = document.getElementById('timerDisplay');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const progressFill = document.getElementById('progressFill');
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timer / 60);
+            const seconds = timer % 60;
+            timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+            // Update color based on time remaining
+            timerDisplay.classList.remove('warning', 'danger');
+            if (timer <= 180) { // 3 minutes
+                timerDisplay.classList.add('danger');
+            } else if (timer <= 300) { // 5 minutes
+                timerDisplay.classList.add('warning');
+            }
+
+            // Update progress bar
+            const progress = ((totalTime - timer) / totalTime) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+
+        function startTimer() {
+            if (!isRunning) {
+                isRunning = true;
+                startBtn.textContent = '▶ Resume';
+                startBtn.disabled = true;
+                pauseBtn.disabled = false;
+
+                timerInterval = setInterval(() => {
+                    if (timer > 0) {
+                        timer--;
+                        updateTimerDisplay();
+                    } else {
+                        stopTimer();
+                        alert('⏰ Time\'s up! Lecture complete. Great job!');
+                    }
+                }, 1000);
+            }
+        }
+
+        function pauseTimer() {
+            isRunning = false;
+            clearInterval(timerInterval);
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+
+        function stopTimer() {
+            isRunning = false;
+            clearInterval(timerInterval);
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+
+        function resetTimer() {
+            stopTimer();
+            timer = totalTime;
+            updateTimerDisplay();
+            startBtn.textContent = '▶ Start Lecture';
+            progressFill.style.width = '0%';
+
+            // Reset all sections
+            document.querySelectorAll('.section-card').forEach(card => {
+                card.classList.remove('active', 'completed');
+            });
+            document.querySelectorAll('.status-indicator').forEach(indicator => {
+                indicator.className = 'status-indicator status-pending';
+            });
+        }
+
+        function toggleSection(sectionNum) {
+            const content = document.getElementById(`content-${sectionNum}`);
+            const card = document.querySelector(`[data-section="${sectionNum}"]`);
+
+            content.classList.toggle('visible');
+
+            if (content.classList.contains('visible')) {
+                card.classList.add('active');
+                const status = document.getElementById(`status-${sectionNum}`);
+                if (status.classList.contains('status-pending')) {
+                    status.classList.remove('status-pending');
+                    status.classList.add('status-active');
+                }
+            } else {
+                card.classList.remove('active');
+            }
+        }
+
+        function markCompleted(sectionNum) {
+            const card = document.querySelector(`[data-section="${sectionNum}"]`);
+            const status = document.getElementById(`status-${sectionNum}`);
+
+            card.classList.remove('active');
+            card.classList.add('completed');
+            status.classList.remove('status-pending', 'status-active');
+            status.classList.add('status-completed');
+
+            // Auto-collapse the section
+            const content = document.getElementById(`content-${sectionNum}`);
+            content.classList.remove('visible');
+        }
+
+        function nextSection(nextNum) {
+            // Complete current section
+            markCompleted(nextNum - 1);
+
+            // Open next section
+            if (nextNum <= 5) {
+                toggleSection(nextNum);
+
+                // Scroll to next section
+                const nextCard = document.querySelector(`[data-section="${nextNum}"]`);
+                nextCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Event listeners
+        startBtn.addEventListener('click', startTimer);
+        pauseBtn.addEventListener('click', pauseTimer);
+        resetBtn.addEventListener('click', resetTimer);
+
+        // Save notes to localStorage
+        const notesTextarea = document.getElementById('lectureNotes');
+        notesTextarea.addEventListener('input', () => {
+            localStorage.setItem('lectureNotes', notesTextarea.value);
+        });
+
+        // Load saved notes
+        const savedNotes = localStorage.getItem('lectureNotes');
+        if (savedNotes) {
+            notesTextarea.value = savedNotes;
+        }
+
+        // Initialize display
+        updateTimerDisplay();
+
+        // Auto-open first section on load
+        setTimeout(() => {
+            toggleSection(1);
+        }, 500);
+    </script>
+</body>
+
+</html>

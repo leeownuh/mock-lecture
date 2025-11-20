@@ -1,0 +1,151 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>SQL Injection Demo — Live SQL Preview</title>
+<style>
+    body{
+        font-family: Arial;
+        background:#0d1117;
+        color:white;
+        text-align:center;
+        padding:30px;
+    }
+    h1{color:#00eaff;}
+    .box{
+        background:#161b22;
+        padding:20px;
+        margin:auto;
+        max-width:400px;
+        border-radius:10px;
+        border:1px solid #00eaff33;
+    }
+    input{
+        width:95%;
+        padding:10px;
+        margin:10px 0;
+        border-radius:6px;
+        border:1px solid #444;
+        background:#0d1117;
+        color:white;
+    }
+    button{
+        padding:10px 15px;
+        border:none;
+        border-radius:6px;
+        margin:5px;
+        cursor:pointer;
+        font-weight:bold;
+    }
+    .normal{ background:#00eaff; color:#001b22; }
+    .hack{ background:#ff3b6b; }
+    pre{
+        background:black;
+        padding:15px;
+        margin-top:20px;
+        border-radius:8px;
+        text-align:left;
+        max-width:700px;
+        margin-left:auto;
+        margin-right:auto;
+        white-space:pre-wrap;
+        font-size:14px;
+    }
+    #liveSQL{
+        background:#111;
+        border-left:4px solid #00eaff;
+        margin-top:20px;
+    }
+</style>
+</head>
+<body>
+
+<h1>SQL Injection Demo — Live SQL Preview</h1>
+
+<div class="box">
+    <h2>Login</h2>
+
+    <input id="user" placeholder="username" value="student1" oninput="updateLiveSQL()">
+    <input id="pass" placeholder="password" value="password123" oninput="updateLiveSQL()">
+
+    <br>
+    <button class="normal" onclick="normalLogin()">Normal Login</button>
+    <button class="hack" onclick="hackLogin()">💀 Hack Login</button>
+</div>
+
+<!-- live SQL preview -->
+<pre id="liveSQL">SQL will appear here...</pre>
+
+<!-- result/info -->
+<pre id="terminal">← Try typing above… everything updates live</pre>
+
+
+<script>
+// demo database
+const DB_USER = "student1";
+const DB_PASS = "password123";
+
+// 🔵 LIVE SQL PREVIEW — updates instantly
+function updateLiveSQL(){
+    let u = document.getElementById("user").value;
+    let p = document.getElementById("pass").value;
+
+    let sql = `SELECT * FROM users WHERE username='${u}' AND password='${p}'`;
+
+    document.getElementById("liveSQL").innerHTML =
+`🔵 Live SQL Preview
+${sql}`;
+}
+
+// Normal login
+function normalLogin(){
+    let u = document.getElementById("user").value;
+    let p = document.getElementById("pass").value;
+
+    let sql = `SELECT * FROM users WHERE username='${u}' AND password='${p}'`;
+
+    let success = (u === DB_USER && p === DB_PASS);
+
+    document.getElementById("terminal").innerHTML =
+`SQL Built:
+${sql}
+
+Result:
+${success ? "✔ Login Success" : "✖ Invalid Credentials"}
+`;
+}
+
+// Injection demo
+function hackLogin(){
+    let u = "anything";
+    let p = "' OR '1'='1";
+
+    document.getElementById("user").value = u;
+    document.getElementById("pass").value = p;
+
+    updateLiveSQL();
+
+    let sql = `SELECT * FROM users WHERE username='${u}' AND password='${p}'`;
+
+    document.getElementById("terminal").innerHTML =
+`💀 Injection Used:
+username = ${u}
+password = ${p}
+
+SQL Built (broken):
+${sql}
+
+Database interprets logically as:
+SELECT * FROM users WHERE username='anything' OR '1'='1'
+
+Since '1'='1' is always TRUE...
+✔ Hacker logs in WITHOUT password!
+`;
+}
+
+// init preview
+updateLiveSQL();
+</script>
+
+</body>
+</html>

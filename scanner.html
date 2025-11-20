@@ -1,0 +1,241 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Cybersecurity Tool Simulator (Ethical & Safe)</title>
+<style>
+    body{
+        font-family:Arial, sans-serif;
+        background:#0d1117;
+        color:white;
+        padding:30px;
+    }
+    h1{ color:#00eaff; text-align:center; }
+
+    .card{
+        background:#161b22;
+        padding:20px;
+        margin:20px auto;
+        max-width:900px;
+        border-radius:8px;
+        border:1px solid #00eaff33;
+    }
+
+    button{
+        padding:10px 15px;
+        margin:5px;
+        background:#00eaff;
+        border:none;
+        border-radius:6px;
+        color:#001b22;
+        font-weight:bold;
+        cursor:pointer;
+    }
+
+    input{
+        width:300px;
+        padding:10px;
+        border-radius:6px;
+        border:1px solid #444;
+        background:#0d1117;
+        color:white;
+    }
+
+    pre{
+        white-space:pre-wrap;
+        background:black;
+        padding:20px;
+        border-radius:8px;
+        max-height:350px;
+        overflow-y:auto;
+        border-left:4px solid #00eaff;
+    }
+
+    .risk-low{ color:#00ff88; }
+    .risk-medium{ color:#ffd400; }
+    .risk-high{ color:#ff4444; }
+
+    .blink {
+        animation: blink 1s infinite;
+    }
+    @keyframes blink {
+        50% { opacity: 0.4; }
+    }
+</style>
+</head>
+<body>
+
+<h1>Cybersecurity Tool Simulator<br>(Ethical, Safe, Beginner-Friendly)</h1>
+
+<div class="card">
+    <h2>1. Enter a Target (Simulated Only)</h2>
+    <input id="target" placeholder="e.g., 192.168.1.10 (simulation)">
+    <button onclick="startScan()">Start Scan</button>
+
+    <div id="status" style="margin-top:10px;color:#8b949e;">
+        Waiting for input…
+    </div>
+</div>
+
+<div class="card">
+    <h2>2. Scan Output (Safe Simulation)</h2>
+    <pre id="output">← No scan yet</pre>
+</div>
+
+<div class="card">
+    <h2>3. Explanation (What This Actually Means)</h2>
+    <pre id="explain">← Scan something to learn</pre>
+</div>
+
+<script>
+// Random helpers for realism
+function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+
+// Simulated banners, OS guesses, TLS info
+const services = {
+    22: ["OpenSSH 7.6p1 Ubuntu", "OpenSSH 8.2p1 Debian", "Dropbear SSH 2016.74"],
+    80: ["Apache/2.4.29", "nginx/1.18.0", "lighttpd/1.4.55"],
+    443: ["nginx/1.20.2 (TLS 1.2)", "Apache/2.4.54 (OpenSSL 1.1.1)", "Caddy Server (TLS 1.3)"],
+    21: ["vsFTPd 3.0.3", "ProFTPD 1.3.5", "Pure-FTPd 1.0.50"],
+    3306: ["MySQL 5.7.31", "MariaDB 10.3.38"],
+    8080: ["Jetty 9.4.3", "Tomcat 9.0.52", "Node.js Express server"],
+};
+
+// Fake vulnerability notes (SAFE)
+const fakeFindings = [
+    {cve:"CVE-2022-0001", desc:"Outdated service version may expose sensitive metadata."},
+    {cve:"CVE-2023-1245", desc:"Service misconfiguration could reveal limited banner information."},
+    {cve:"CVE-2021-5432", desc:"Weak default configuration increases attack surface."},
+    {cve:"—", desc:"No known issues. Recommended to keep software updated."}
+];
+
+function startScan(){
+    let target = document.getElementById("target").value.trim();
+    let output = document.getElementById("output");
+    let explain = document.getElementById("explain");
+    let status = document.getElementById("status");
+
+    if(target === ""){
+        status.innerHTML = "⚠ Please enter a simulated IP.";
+        return;
+    }
+
+    output.innerHTML = "";
+    explain.innerHTML = "";
+    status.innerHTML = "Initializing simulated scanner…";
+
+    fakeProgress(status, () => runScan(target, output, explain, status));
+}
+
+// Progress animation
+function fakeProgress(statusBox, callback){
+    let steps = [
+        "Performing ARP/Ping discovery…",
+        "Checking latency…",
+        "Scanning top 100 ports…",
+        "Identifying service banners…",
+        "Analyzing configuration patterns…",
+        "Generating final report…"
+    ];
+
+    let i = 0;
+    function next(){
+        if(i < steps.length){
+            statusBox.innerHTML = "🔍 " + steps[i] + " <span class='blink'>●</span>";
+            i++;
+            setTimeout(next, 600);
+        } else callback();
+    }
+    next();
+}
+
+function runScan(target, output, explain, status){
+
+    // Random simulated port states
+    let possiblePorts = [22, 80, 443, 21, 3306, 8080];
+    let openPorts = possiblePorts.filter(()=> Math.random()>0.4);
+
+    let osGuess = rand(["Linux 4.x kernel", "Linux 5.x kernel", "Windows Server 2012", "Windows Server 2019"]);
+    let latency = randInt(1, 47) + "ms";
+
+    let lines = [];
+
+    lines.push("Simulated Scan Report for " + target);
+    lines.push("------------------------------------------------------");
+    lines.push("Host status       : ONLINE");
+    lines.push("Estimated latency : " + latency);
+    lines.push("OS Guess          : " + osGuess + "\n");
+
+    lines.push("Open Ports");
+    lines.push("------------------------------------------------------");
+
+    openPorts.forEach(port => {
+        let banner = rand(services[port]);
+        let risk =
+            port === 22 ? "High" :
+            port === 21 ? "High" :
+            port === 3306 ? "Medium" :
+            port === 8080 ? "Medium" :
+            port === 80 ? "Low" :
+            "Low";
+
+        lines.push(
+            "Port " + port +
+            "  | Service: " + banner +
+            "  | Risk: " + risk
+        );
+    });
+
+    lines.push("\nVulnerability Notes (Simulated & Safe)");
+    lines.push("------------------------------------------------------");
+
+    openPorts.forEach(port => {
+        let finding = rand(fakeFindings);
+        lines.push(
+            "Port " + port +
+            " → " + finding.cve +
+            " : " + finding.desc
+        );
+    });
+
+    lines.push("\nScan completed (all data is simulated).");
+
+    output.innerHTML = lines.join("\n");
+
+    status.innerHTML = "✔ Simulation complete";
+
+    explain.innerHTML =
+`This enhanced simulation produces realistic reports similar to tools like:
+
+• Nmap  
+• Sparta  
+• Zenmap  
+• OpenVAS / Nessus (basic output style)  
+
+It shows:
+----------------------------------
+✔ Host status  
+✔ Latency estimation  
+✔ OS fingerprint guess  
+✔ Open ports  
+✔ Service banners  
+✔ Misconfiguration notes  
+✔ Fake (safe) vulnerability identifiers  
+
+These are **NOT** real vulnerabilities.  
+They are **fictional**, designed to teach beginners:
+
+• how to interpret a scan  
+• what information security analysts review  
+• why outdated services matter  
+• how risk levels are assigned  
+• how service banners reveal system details  
+
+Everything is offline, safe, and only educational.`;
+}
+</script>
+
+
+</body>
+</html>
