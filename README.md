@@ -71,12 +71,12 @@ Includes:
 ### 🔹 5. Customizable Notes Section
 Editable `<textarea>` stored inside the lecture view.
 
----
-
-## 🌐 Deployment
-You can deploy this as a **GitHub Pages** site:
-
-1. Go to **Settings → Pages**
+### 🔹 6. Additional Features
+- Exportable lecture notes and progress (JSON / PDF export).
+- Keyboard shortcuts for navigation and timers (accessible presenter workflow).
+- Responsive UI for tablets and projectors.
+- Theme support (light / dark / high‑contrast) for accessibility.
+- Interactive vulnerable demo endpoints (sandboxed, local only) for hands‑on exercises.
 2. Select **main branch** and `/ (root)`
 3. Save → GitHub generates a live link
 
@@ -85,11 +85,11 @@ Your presentation becomes a web‑hosted lecture demo.
 ---
 
 ## 🎯 Purpose of This Repository
-✔ Showcase your ability to design teaching material  
+✔ Showcase my ability to design teaching material  
 ✔ Demonstrate cybersecurity knowledge  
 ✔ Display UI/UX design skill  
 ✔ Provide a reusable teaching template for lectures  
-✔ Strengthen your interview portfolio (Eduvos, lecturing, cybersecurity roles)
+✔ Strengthen my interview portfolio (Teaching, lecturing, cybersecurity roles)
 
 ---
 
